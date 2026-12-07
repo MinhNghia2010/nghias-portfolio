@@ -99,7 +99,7 @@ export const projects: PortfolioProject[] = [
     description: "A beauty discovery and review platform. Users can browse a cosmetics catalog, read and write product reviews, and see what others are trying in a community activity feed.",
     year: "2026",
     role: "Full-stack development",
-    status: "Completed",
+    status: "Ongoing",
     links: [
       { label: "Open sign-in page", href: "https://cosmetica-eta.vercel.app/sign-in" },
     ],
@@ -123,7 +123,9 @@ export const projects: PortfolioProject[] = [
       },
     ],
     description: "A streaming website design created in Figma. The homepage introduces the service and subscription plans, and the Movies & Shows page organizes the catalog by genre, popularity, and new releases.",
+    year: "2025",
     role: "UI/UX design",
+    status: "Completed",
     links: [
       {
         label: "View Figma design",

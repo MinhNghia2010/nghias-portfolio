@@ -56,7 +56,8 @@ export function Hero() {
       // In-memory tracking still works when browser storage is unavailable.
     }
 
-    if (reducedMotion || introHasPlayed) {
+    const hash = window.location.hash
+    if (reducedMotion || introHasPlayed || (hash && hash !== "#top")) {
       loader.style.display = "none"
       return
     }

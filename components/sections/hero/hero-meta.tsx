@@ -3,7 +3,7 @@ type HeroMetaProps = {
 }
 
 const metaClassName =
-  "absolute bottom-4 z-50 flex items-center gap-[0.45rem] text-xs font-[320] tracking-[-0.015em] uppercase sm:text-sm"
+  "absolute bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex items-center gap-[0.45rem] text-xs font-[320] tracking-[-0.015em] uppercase sm:text-sm"
 
 export function AvailabilityStatus() {
   return (
@@ -21,7 +21,7 @@ export function HeroMeta({ localTime }: HeroMetaProps) {
   return (
     <>
       <div
-        className={`${metaClassName} left-6 md:left-10`}
+        className={`${metaClassName} left-4 md:left-10`}
         data-intro-meta
       >
         <span>Based in Hanoi</span>
@@ -30,7 +30,7 @@ export function HeroMeta({ localTime }: HeroMetaProps) {
       </div>
 
       <div
-        className={`${metaClassName} right-6 md:right-10`}
+        className={`${metaClassName} right-4 md:right-10`}
         data-intro-meta
       >
         <AvailabilityStatus />

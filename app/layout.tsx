@@ -22,7 +22,10 @@ const humane = localFont({
 })
 
 export const metadata: Metadata = {
-  title: { default: `${portfolio.name} — ${portfolio.roles[0]} & ${portfolio.roles[1]}`, template: `%s — ${portfolio.name}` },
+  title: {
+    default: `${portfolio.name} | ${portfolio.roles[0]}`,
+    template: `%s — ${portfolio.name}`,
+  },
   description: `Selected frontend development and UI/UX design work by ${portfolio.name}, based in ${portfolio.location}.`,
 }
 

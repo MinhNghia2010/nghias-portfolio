@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react"
 import gsap from "gsap"
-import { resetPageScroll } from "@/lib/page-scroll"
+import { resetPageScroll, scrollToPageDestination } from "@/lib/page-scroll"
 import { captureTransitionSnapshot, clearTransitionSnapshot } from "@/lib/transition-snapshot"
 
 const TransitionContext = createContext<((href: string) => void) | null>(null)
@@ -59,7 +59,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       if (content.current) content.current.style.opacity = ""
       gsap.set(overlay.current, { visibility: "hidden", pointerEvents: "none" })
       const frame = requestAnimationFrame(() => {
-        resetPageScroll()
+        scrollToPageDestination()
         setReadyPath(pathname)
       })
       return () => cancelAnimationFrame(frame)
@@ -77,7 +77,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       gsap.killTweensOf(overlay.current)
       pending.current = false
       clearTransitionSnapshot(snapshot.current)
-      resetPageScroll()
+      scrollToPageDestination()
       setReadyPath(window.location.pathname)
       if (content.current) content.current.style.opacity = ""
       gsap.set(overlay.current, { visibility: "hidden", pointerEvents: "none" })
@@ -88,7 +88,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
         if (fallback.current) clearTimeout(fallback.current)
         pending.current = false
         clearTransitionSnapshot(snapshot.current)
-        resetPageScroll()
+        scrollToPageDestination()
         setReadyPath(pathname)
         if (content.current) content.current.style.opacity = ""
         gsap.set(overlay.current, { visibility: "hidden", pointerEvents: "none" })
@@ -105,7 +105,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       duration: 0.8,
       stagger: 0.08,
       onStart: () => {
-        resetPageScroll()
+        scrollToPageDestination()
         setReadyPath(pathname)
         if (content.current) content.current.style.opacity = ""
         clearTransitionSnapshot(snapshot.current)
@@ -147,7 +147,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
         historyTransition.current = null
         pending.current = false
         clearTransitionSnapshot(snapshotHost)
-        resetPageScroll()
+        scrollToPageDestination()
         setReadyPath(window.location.pathname)
         if (pageContent) pageContent.style.opacity = ""
         gsap.set(element, { visibility: "hidden", pointerEvents: "none" })
@@ -179,7 +179,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
           duration: 0.8,
           stagger: 0.08,
           onStart: () => {
-            resetPageScroll()
+            scrollToPageDestination()
             setReadyPath(destination)
             if (pageContent) pageContent.style.opacity = ""
             clearTransitionSnapshot(snapshotHost)
@@ -221,7 +221,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       pending.current = false
       coveredPath.current = null
       clearTransitionSnapshot(snapshot.current)
-      resetPageScroll()
+      scrollToPageDestination()
       setReadyPath(window.location.pathname)
       if (content.current) content.current.style.opacity = ""
       gsap.set(overlay.current, { visibility: "hidden", pointerEvents: "none" })
