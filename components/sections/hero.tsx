@@ -7,6 +7,7 @@ import { usePageReady } from "@/components/motion/page-transition"
 import { HeroLoader } from "@/components/sections/hero/hero-loader"
 import { HeroMarquee } from "@/components/sections/hero/hero-marquee"
 import { HeroMeta } from "@/components/sections/hero/hero-meta"
+import { HeroPortrait } from "@/components/sections/hero/hero-portrait"
 
 let introHasPlayed = false
 const introSessionKey = "portfolio-intro-played"
@@ -73,6 +74,7 @@ export function Hero() {
         "[data-intro-logo]",
         "[data-intro-nav]",
         "[data-intro-row]",
+        "[data-intro-portrait]",
         "[data-intro-meta]",
       ]
 
@@ -113,6 +115,12 @@ export function Hero() {
           "-=0.2",
         )
         .fromTo(
+          "[data-intro-portrait]",
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.7 },
+          "<0.12",
+        )
+        .fromTo(
           "[data-intro-logo]",
           { opacity: 0, y: 16 },
           { opacity: 1, y: 0, duration: 0.5 },
@@ -145,12 +153,15 @@ export function Hero() {
 
   return (
     <section
-      className="relative flex min-h-[min(100svh,36rem)] flex-col justify-center overflow-hidden bg-background px-6 pt-28 pb-20 md:min-h-svh md:px-10 md:pt-32 md:pb-24"
+      className="relative flex min-h-svh flex-col justify-center overflow-hidden bg-background px-6 pt-[6.5rem] pb-16 md:px-10 md:pt-28 md:pb-20"
       aria-labelledby="hero-title"
     >
       <HeroLoader loaderRef={loaderRef} counterRef={counterRef} />
 
-      <HeroMarquee />
+      <div className="hero-stage grid grid-cols-1 items-center gap-8 motion-safe:-mx-6 motion-safe:md:-mx-10 motion-reduce:md:grid-cols-[minmax(0,1fr)_auto]">
+        <HeroMarquee />
+        <HeroPortrait />
+      </div>
       <HeroMeta localTime={localTime} />
     </section>
   )
