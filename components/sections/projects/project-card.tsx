@@ -48,8 +48,8 @@ export function ProjectCard({ project, index }: { project: PortfolioProject; ind
       </Reveal>
       <div className={`grid items-start gap-8 md:gap-12 ${reverse ? "md:grid-cols-[0.8fr_1.2fr]" : "md:grid-cols-[1.2fr_0.8fr]"}`}>
         <TransitionLink href={`/projects/${project.slug}`} aria-label={`View ${project.title}`} className={`group relative block focus-visible:outline-2 focus-visible:outline-offset-8 ${reverse ? "md:order-2" : ""}`}>
-          <div ref={image} className="relative aspect-[4/3] overflow-hidden bg-primary/5">
-            <Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 768px) 100vw, 58vw" className="object-cover" />
+          <div ref={image} className="overflow-hidden bg-primary/5">
+            <Image src={project.image} alt={project.imageAlt} sizes="(max-width: 768px) 100vw, 58vw" className="h-auto w-full" />
           </div>
           <span className="absolute right-3 bottom-3 flex items-center gap-6 bg-primary px-5 py-4 text-xs text-white uppercase transition-colors group-hover:bg-black">
             View project <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transform-none" />
@@ -57,7 +57,6 @@ export function ProjectCard({ project, index }: { project: PortfolioProject; ind
         </TransitionLink>
         <Reveal className={`md:pt-4 ${reverse ? "md:order-1" : ""}`}>
           <p className="max-w-xl text-[clamp(1.2rem,1.65vw,2rem)] leading-relaxed font-light tracking-[-0.025em]">{project.description}</p>
-          {project.vrSupport && <p className="mt-8 text-xs text-foreground/55 uppercase">Supports {project.vrSupport}</p>}
         </Reveal>
       </div>
     </article>

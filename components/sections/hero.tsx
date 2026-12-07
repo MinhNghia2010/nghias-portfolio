@@ -7,7 +7,6 @@ import { usePageReady } from "@/components/motion/page-transition"
 import { HeroLoader } from "@/components/sections/hero/hero-loader"
 import { HeroMarquee } from "@/components/sections/hero/hero-marquee"
 import { HeroMeta } from "@/components/sections/hero/hero-meta"
-import { HeroPortrait } from "@/components/sections/hero/hero-portrait"
 
 let introHasPlayed = false
 const introSessionKey = "portfolio-intro-played"
@@ -24,7 +23,6 @@ function formatHanoiTime() {
 
 export function Hero() {
   const pageReady = usePageReady()
-  const rootRef = useRef<HTMLElement>(null)
   const loaderRef = useRef<HTMLDivElement>(null)
   const counterRef = useRef<HTMLParagraphElement>(null)
   const [localTime, setLocalTime] = useState("--:--:--")
@@ -40,11 +38,10 @@ export function Hero() {
 
   useLayoutEffect(() => {
     if (!pageReady) return
-    const root = rootRef.current
     const loader = loaderRef.current
     const counter = counterRef.current
 
-    if (!root || !loader || !counter) {
+    if (!loader || !counter) {
       return
     }
 
@@ -76,7 +73,6 @@ export function Hero() {
         "[data-intro-logo]",
         "[data-intro-nav]",
         "[data-intro-row]",
-        "[data-intro-portrait]",
         "[data-intro-meta]",
       ]
 
@@ -117,16 +113,6 @@ export function Hero() {
           "-=0.2",
         )
         .fromTo(
-          "[data-intro-portrait]",
-          { opacity: 0, clipPath: "inset(100% 0 0 0)" },
-          {
-            opacity: 1,
-            clipPath: "inset(0% 0 0 0)",
-            duration: 0.95,
-          },
-          "-=0.62",
-        )
-        .fromTo(
           "[data-intro-logo]",
           { opacity: 0, y: 16 },
           { opacity: 1, y: 0, duration: 0.5 },
@@ -159,18 +145,12 @@ export function Hero() {
 
   return (
     <section
-      ref={rootRef}
-      className="relative h-svh min-h-[47.5rem] overflow-hidden bg-background [--hero-portrait-height:clamp(29rem,56vh,33.5rem)] [--hero-portrait-top:27.5%] [--hero-portrait-width:clamp(20rem,21.5vw,23rem)]"
+      className="relative flex min-h-[min(100svh,36rem)] flex-col justify-center overflow-hidden bg-background px-6 pt-28 pb-20 md:min-h-svh md:px-10 md:pt-32 md:pb-24"
       aria-labelledby="hero-title"
     >
       <HeroLoader loaderRef={loaderRef} counterRef={counterRef} />
 
-      <h1 id="hero-title" className="sr-only">
-        Le Van Thanh An — Creative Developer
-      </h1>
-
       <HeroMarquee />
-      <HeroPortrait />
       <HeroMeta localTime={localTime} />
     </section>
   )

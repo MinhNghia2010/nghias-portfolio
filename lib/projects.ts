@@ -1,107 +1,129 @@
-type ProjectData = {
-  id: number
-  title: { en: string; vi: string }
-  description: { en: string; vi: string }
-  image_url: string
+import type { StaticImageData } from "next/image"
+import cosmeticaImage from "@/public/images/projects/cosmetica-catalog.png"
+import cosmeticaFeed from "@/public/images/projects/cosmetica-community-feed.png"
+import cosmeticaProductDetails from "@/public/images/projects/cosmetica-product-details.png"
+import cosmeticaProfile from "@/public/images/projects/cosmetica-profile.png"
+import cosmeticaReviews from "@/public/images/projects/cosmetica-reviews.png"
+import jimFortImage from "@/public/images/projects/jim-fort-memberships.png"
+import jimFortOverview from "@/public/images/projects/jim-fort-owner-overview.png"
+import jimFortSchedule from "@/public/images/projects/jim-fort-trainer-schedule.png"
+import jimFortSubscriptions from "@/public/images/projects/jim-fort-member-subscriptions.png"
+import phimHubCover from "@/public/images/projects/phimhub-cover.png"
+import phimHubHome from "@/public/images/Home Page - Desktop.jpg"
+import phimHubMoviesAndShows from "@/public/images/Movies & Shows Page - Desktop.jpg"
+
+export type PortfolioProject = {
+  slug: string
+  title: string
+  lines: string[]
+  category: string
+  image: StaticImageData
+  imageAlt: string
+  detailImage?: { src: StaticImageData; alt: string }
+  screenshots?: { src: StaticImageData; alt: string; caption: string }[]
+  description: string
   year?: string
-  role?: string
+  role: string
   status?: string
-  tech?: string[]
-  vr_support_type?: string
-  website_url?: string
-  github_url?: string
-  unity_play_url?: string
+  links: { label: string; href: string }[]
 }
 
-// Replace these local placeholder images when your project screenshots are ready.
-const projectData: ProjectData[] = [
+export const projects: PortfolioProject[] = [
   {
-    id: 1,
-    year: "To be updated",
-    role: "To be updated",
-    status: "To be updated",
-    title: { en: "Personal Blog", vi: "Blog Cá Nhân" },
-    description: {
-      en: "Personal website where I share my thoughts and stories.",
-      vi: "Trang web cá nhân nơi tôi chia sẻ suy nghĩ và câu chuyện của bản thân.",
+    slug: "jim-fort",
+    title: "Jim Fort",
+    lines: ["Jim Fort"],
+    category: "Next.js · TypeScript · Supabase",
+    image: jimFortImage,
+    imageAlt: "Jim Fort’s Memberships dashboard with member counts, revenue, and membership plans",
+    screenshots: [
+      {
+        src: jimFortOverview,
+        alt: "Owner workspace with gym revenue, member counts, facility usage, and membership charts",
+        caption: "Owner overview",
+      },
+      {
+        src: jimFortSchedule,
+        alt: "Trainer workspace with a monthly session calendar and sessions awaiting feedback",
+        caption: "Trainer schedule",
+      },
+      {
+        src: jimFortSubscriptions,
+        alt: "Member workspace with a directory of subscriptions, payment amounts, and activation statuses",
+        caption: "Member subscriptions",
+      },
+    ],
+    description: "A gym management app for owners, managers, trainers, and members. Each role has a workspace for tasks such as managing memberships, scheduling training sessions, and tracking payments.",
+    year: "2026",
+    role: "Full-stack development",
+    status: "Completed",
+    links: [
+      { label: "Visit website", href: "https://jim-fort.vercel.app/login" },
+      { label: "View source", href: "https://github.com/MinhNghia2010/jim-fort" },
+    ],
+  },
+  {
+    slug: "cosmetica",
+    title: "Cosmetica",
+    lines: ["Cosmetica"],
+    category: "Next.js · TypeScript · PostgreSQL",
+    image: cosmeticaImage,
+    imageAlt: "Cosmetica’s product catalog with category filters, shade swatches, and product ratings",
+    screenshots: [
+      {
+        src: cosmeticaFeed,
+        alt: "Cosmetica’s community feed showing member posts, images, and reactions",
+        caption: "Community feed",
+      },
+      {
+        src: cosmeticaReviews,
+        alt: "Cosmetica’s reviews page showing top product reviews and popular reviewers",
+        caption: "Product reviews",
+      },
+      {
+        src: cosmeticaProfile,
+        alt: "A Cosmetica member profile with follower counts, products used, and written reviews",
+        caption: "Member profile",
+      },
+      {
+        src: cosmeticaProductDetails,
+        alt: "Cosmetica product details with shade options, ratings, longevity, and price value",
+        caption: "Product details",
+      },
+    ],
+    description: "A beauty discovery and review platform. Users can browse a cosmetics catalog, read and write product reviews, and see what others are trying in a community activity feed.",
+    year: "2026",
+    role: "Full-stack development",
+    status: "Completed",
+    links: [
+      { label: "Open sign-in page", href: "https://cosmetica-eta.vercel.app/sign-in" },
+    ],
+  },
+  {
+    slug: "uwux",
+    title: "PhimHub",
+    lines: ["PhimHub"],
+    category: "Streaming website design · Figma",
+    image: phimHubCover,
+    imageAlt: "PhimHub streaming homepage with a film poster grid and a central play symbol",
+    detailImage: {
+      src: phimHubHome,
+      alt: "Full PhimHub desktop homepage design with content categories, supported devices, and subscription plans",
     },
-    image_url: "/images/projects/archive.jpg",
-    website_url: "https://cachiuusaa.substack.com/profile/notes?r=4ru4xg&utm_campaign=profile&utm_medium=profile-page",
-  },
-  {
-    id: 2,
-    year: "To be updated",
-    role: "To be updated",
-    status: "To be updated",
-    title: { en: "Multiplayer Framework for VR", vi: "Khung Đa người chơi cho VR" },
-    description: {
-      en: "Framework that allows easy creation of VR multiplayer games, optimized for physics interactions and low latency.",
-      vi: "Framework cho phép tạo game VR multiplayer dễ dàng, tối ưu hóa cho tương tác vật lý và độ trễ thấp.",
-    },
-    image_url: "/images/projects/studio.jpg",
-    tech: ["Unity", "C#", "Netcode for GameObjects", "XR Interaction Toolkit"],
-    vr_support_type: "Meta Quest 2, 3",
-    github_url: "https://github.com/ThanhAn-Hust/MultiplayerFramework4VR.git",
-  },
-  {
-    id: 3,
-    year: "To be updated",
-    role: "To be updated",
-    status: "To be updated",
-    title: { en: "SelfMOOC", vi: "SelfMOOC" },
-    description: {
-      en: "MOOC system that helps students learn online.",
-      vi: "Hệ thống MOOC giúp học sinh học tập trực tuyến",
-    },
-    image_url: "/images/projects/archive.jpg",
-    tech: ["Next.js", "TypeScript", "MongoDB", "PostgreSQL"],
-    github_url: "https://github.com/ThanhAn-Hust/SelfMOOC.git",
-    website_url: "https://selfmooc-deploy-iota.vercel.app/classes",
-  },
-  {
-    id: 4,
-    year: "To be updated",
-    role: "To be updated",
-    status: "To be updated",
-    title: { en: "Fox Adventure Game", vi: "Game Fox Adventure" },
-    description: { en: "Fun Fox Adventure game.", vi: "Game Fox Adventure vui vẻ" },
-    image_url: "/images/projects/studio.jpg",
-    tech: ["Unity", "C#"],
-    unity_play_url: "https://play.unity.com/en/games/df747bac-a611-4ce6-9266-6603ed1d8702/fox-adventure",
-    github_url: "https://github.com/ThanhAn-Hust/Fox_Adventure.git",
-  },
-  {
-    id: 5,
-    year: "To be updated",
-    role: "To be updated",
-    status: "To be updated",
-    title: { en: "Flight n Meteor", vi: "Flight n Meteor" },
-    description: { en: "Obstacle dodging game.", vi: "Game né vật cản" },
-    image_url: "/images/projects/archive.jpg",
-    tech: ["Unity", "C#"],
-    unity_play_url: "https://play.unity.com/en/games/ae805ebe-0f43-4f8b-ba08-a54675e56dbf/flight-and-meteor",
-    github_url: "https://github.com/ThanhAn-Hust/Flight-n-Meteor.git",
+    screenshots: [
+      {
+        src: phimHubMoviesAndShows,
+        alt: "Full PhimHub Movies & Shows desktop design with genre, trending, and new release sections",
+        caption: "Movies & Shows",
+      },
+    ],
+    description: "A streaming website design created in Figma. The homepage introduces the service and subscription plans, and the Movies & Shows page organizes the catalog by genre, popularity, and new releases.",
+    role: "UI/UX design",
+    links: [
+      {
+        label: "View Figma design",
+        href: "https://www.figma.com/design/864NYcMvWAU3bKm3XFYT4S/UwUx?node-id=7-8627&t=SMqAMZkWgQBBf4gf-1",
+      },
+    ],
   },
 ]
-
-export const projects = projectData.map(project => ({
-  slug: project.title.en.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-  title: project.title.en,
-  lines: project.title.en.match(/\S+(?:\s+\S+)?/g) ?? [project.title.en],
-  category: project.tech?.join(" · ") ?? "Personal project",
-  image: project.image_url,
-  imageAlt: `Placeholder image for ${project.title.en}`,
-  description: project.description.en,
-  year: project.year ?? "To be updated",
-  role: project.role ?? "To be updated",
-  status: project.status ?? "To be updated",
-  tags: project.tech ?? [],
-  vrSupport: project.vr_support_type,
-  links: [
-    { label: "Visit website", href: project.website_url },
-    { label: "View source", href: project.github_url },
-    { label: "Play game", href: project.unity_play_url },
-  ].filter((link): link is { label: string; href: string } => Boolean(link.href)),
-}))
-
-export type PortfolioProject = (typeof projects)[number]

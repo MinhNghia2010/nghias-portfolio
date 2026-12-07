@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation"
 import { TransitionLink } from "@/components/motion/page-transition"
+import { portfolio } from "@/lib/portfolio"
 
 const navigation = [
   { href: "#about", label: "About" },
@@ -12,20 +13,19 @@ const navigation = [
 export function SiteHeader() {
   const pathname = usePathname()
   return (
-    <header className="pointer-events-none fixed top-0 left-0 z-40 flex h-40 w-full items-start justify-between px-[2.4rem] pt-8 text-white mix-blend-difference">
+    <header className="pointer-events-none fixed top-0 left-0 z-40 flex w-full items-center justify-between gap-4 px-6 pt-8 text-white mix-blend-difference md:px-10">
       <TransitionLink
         href={pathname === "/" ? "#top" : "/"}
-        aria-label="Le Van Thanh An — home"
-        className="font-heading pointer-events-auto inline-flex flex-col text-[2.2rem] leading-[0.84] font-bold tracking-[0.035em] uppercase"
+        aria-label={`${portfolio.name} home`}
+        className="font-heading pointer-events-auto text-[1.8rem] leading-[0.84] font-bold tracking-[0.035em] uppercase sm:text-[2.2rem]"
         data-intro-logo
       >
-        <span>Le Van</span>
-        <span className="mt-[0.6rem] ml-[1.05rem]">Thanh An</span>
+        {portfolio.name}
       </TransitionLink>
 
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto flex items-center gap-[1.3rem] pt-[2.4rem] text-[0.95rem] font-[320]"
+        className="pointer-events-auto flex items-center gap-3 text-sm font-[320] sm:gap-[1.3rem] sm:text-[0.95rem]"
       >
         {navigation.map((item) => (
           <TransitionLink

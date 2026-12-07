@@ -1,11 +1,13 @@
 // Edit contact details here and project content in lib/projects.ts.
 export const portfolio = {
-  name: "Le Van Thanh An",
-  email: "hello@example.com",
+  name: "To Minh Nghia",
+  email: "minhnghia2010200500@gmail.com",
+  phone: { label: "0911701368", href: "tel:+84911701368" },
   location: "Hanoi, Vietnam",
+  roles: ["Frontend Developer", "UI/UX Designer", "Interaction Designer"],
   about: [
-    "I build digital experiences that bring design and technology together. Thoughtful interfaces, expressive motion, and the small details that make a website feel alive.",
-    "Based in Hanoi, I enjoy turning ideas into things people can explore and use. From the first sketch to the final interaction, I approach every project with curiosity and care.",
+    "I’m To Minh Nghia, a frontend developer and UI/UX designer based in Hanoi. I design and build web apps, from the first user flow to the finished interface.",
+    "I work with React and Next.js, and I enjoy prototyping interactions, building reusable components, and making interfaces feel consistent across screen sizes.",
   ],
 }
 

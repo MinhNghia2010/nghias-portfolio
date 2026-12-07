@@ -14,7 +14,7 @@ export function NextProject({ project }: { project: PortfolioProject }) {
             <h2 className="font-heading text-[clamp(4rem,10vw,12rem)] leading-[0.95] font-bold uppercase transition-colors group-hover:text-primary/65">{project.title}</h2>
             <p className="mt-8 flex items-center gap-4 text-xs uppercase">Explore project <ArrowUpRight className="size-6 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transform-none" /></p>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden bg-primary/5"><Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transform-none" /></div>
+          <div className="overflow-hidden bg-primary/5"><Image src={project.image} alt={project.imageAlt} sizes="(max-width: 768px) 100vw, 40vw" className="h-auto w-full transition-transform duration-700 group-hover:scale-105 motion-reduce:transform-none" /></div>
         </div>
       </TransitionLink>
     </Reveal>

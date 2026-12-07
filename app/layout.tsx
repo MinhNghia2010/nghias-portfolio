@@ -22,8 +22,8 @@ const humane = localFont({
 })
 
 export const metadata: Metadata = {
-  title: { default: `${portfolio.name} — Creative Developer`, template: `%s — ${portfolio.name}` },
-  description: "Design, development, and digital experiences. The portfolio of Le Van Thanh An, based in Hanoi, Vietnam.",
+  title: { default: `${portfolio.name} — ${portfolio.roles[0]} & ${portfolio.roles[1]}`, template: `%s — ${portfolio.name}` },
+  description: `Selected frontend development and UI/UX design work by ${portfolio.name}, based in ${portfolio.location}.`,
 }
 
 export default function RootLayout({

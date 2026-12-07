@@ -1,6 +1,6 @@
-# Thanh An's Portfolio
+# To Minh Nghia’s Portfolio
 
-This is a personal portfolio website that I built for my friend, Le Van Thanh An.
+This portfolio showcases To Minh Nghia’s frontend development and UI/UX design work.
 
 The site is built with Next.js, React, TypeScript, Tailwind CSS, GSAP, and Lenis.
 

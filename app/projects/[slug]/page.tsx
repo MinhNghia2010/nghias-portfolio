@@ -25,6 +25,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects[index]
   if (!project) notFound()
   const next = projects[(index + 1) % projects.length]
+  const detailImage = project.detailImage ?? { src: project.image, alt: project.imageAlt }
 
   return (
     <>
@@ -33,7 +34,13 @@ export default async function ProjectPage({ params }: Props) {
           <ProjectTitle key={project.slug} title={project.title} />
         </div>
         <ProjectInfo key={project.slug} project={project} />
-        <ProjectImage key={`image-${project.slug}`} src={project.image} alt={project.imageAlt} />
+        <ProjectImage key={`image-${project.slug}`} src={detailImage.src} alt={detailImage.alt} />
+        {project.screenshots?.map(({ src, alt, caption }) => (
+          <figure key={src.src} className="mt-12 md:mt-20">
+            <ProjectImage src={src} alt={alt} />
+            <figcaption className="mt-3 text-sm text-foreground/70">{caption}</figcaption>
+          </figure>
+        ))}
         <NextProject key={`next-${project.slug}`} project={next} />
       </main>
       <Footer />
