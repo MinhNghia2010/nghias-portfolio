@@ -1,5 +1,4 @@
 import type { RefObject } from "react"
-import { AvailabilityStatus } from "@/components/sections/hero/hero-meta"
 
 type HeroLoaderProps = {
   loaderRef: RefObject<HTMLDivElement | null>
@@ -21,9 +20,6 @@ export function HeroLoader({
         <p ref={counterRef} className="mt-[1.7rem] mb-0 text-[1.25em]">
           0%
         </p>
-      </div>
-      <div className="absolute right-6 bottom-4 text-xs font-[320] tracking-[-0.015em] uppercase sm:text-sm md:right-10">
-        <AvailabilityStatus />
       </div>
     </div>
   )
