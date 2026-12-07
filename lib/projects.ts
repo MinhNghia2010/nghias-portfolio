@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image"
+import cosmeticaCover from "@/public/images/projects/cosmetica-cover.png"
 import cosmeticaImage from "@/public/images/projects/cosmetica-catalog.png"
 import cosmeticaFeed from "@/public/images/projects/cosmetica-community-feed.png"
 import cosmeticaProductDetails from "@/public/images/projects/cosmetica-product-details.png"
@@ -69,6 +70,10 @@ export const projects: PortfolioProject[] = [
     category: "Next.js · TypeScript · PostgreSQL",
     image: cosmeticaImage,
     imageAlt: "Cosmetica’s product catalog with category filters, shade swatches, and product ratings",
+    detailImage: {
+      src: cosmeticaCover,
+      alt: "Cosmetica’s homepage featuring a Jumbo Lip Pencil review and a grid of trending beauty products",
+    },
     screenshots: [
       {
         src: cosmeticaFeed,
